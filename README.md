@@ -2,7 +2,7 @@
 
 Code, data folds and saved results of the paper published in the *Journal of Advances in Information Technology* (JAIT, 2026).
 
-**Authors:** Noor Ifada, Rizki Ashuri Pratama, Yunus Safi’i, Maulidhan Ady Nugraha
+**Authors:** Noor Ifada, Rizki Ashuri Pratama, Yunus Safi’i, Maulidhan Ady Nugraha, Indah Agustien Siradjuddin, Fika Hastarita Rachman, Deshinta Arrova Dewi
 
 The paper compares configurations of a sequential user-based collaborative filtering (UBCF) framework on MovieLens 100K:
 
@@ -16,7 +16,7 @@ The paper compares configurations of a sequential user-based collaborative filte
 ubcf.py                 all methods as functions (data, latent projection, clustering, similarity,
                         prediction, metrics, baselines)
 run_experiments.py      command line: run any method on the five folds
-significance_tests.py   paired t-tests with Benjamini-Hochberg correction (Tables IV, VI, VII)
+significance_tests.py   paired t-tests with Benjamini-Hochberg correction (Tables IV, V, VII, VIII)
 colab_run.ipynb         the same run in Google Colab
 data/folds/             the five given-10 train/test folds (see data/README.md)
 results/                saved results of the paper
@@ -100,7 +100,7 @@ ratings that did.
   imitates that order, but numpy does not guarantee it across versions and CPUs. In the `PS-IPWR` run above the two orders gave
   mean NDCG@20 of 0.0640 and 0.0635.
 * **SOM** needs `sklearn-som`; the paper used version 1.1.0. The code uses a learning rate of 0.5 (`SOM_LEARNING_RATE` in `ubcf.py`).
-* **Other models in `results/`.** The saved per-fold NDCG of the other baselines of the paper (UBCF+PCC, ItemKNN, Siamese, TopPop, SLIM, EASE) is kept only so that `significance_tests.py` reproduces Tables III–VII; their code is not part of this repository.
+* **Other models in `results/`.** The saved per-fold NDCG of the other baselines of the paper (UBCF+PCC, ItemKNN, Siamese, TopPop, SLIM, EASE) is kept only so that `significance_tests.py` reproduces Tables III, IV, V, VII and VIII; their code is not part of this repository.
 
 ## Data
 
@@ -112,7 +112,7 @@ If you use this repository, please cite the paper and the MovieLens dataset.
 
 ```bibtex
 @article{ifada2026ubcf,
-  author  = {Ifada, Noor and Pratama, Rizki Ashuri and Safi'i, Yunus and Nugraha, Maulidhan Ady},
+  author  = {Ifada, Noor and Pratama, Rizki Ashuri and Safi'i, Yunus and Nugraha, Maulidhan Ady and Siradjuddin, Indah Agustien and Rachman, Fika Hastarita and Dewi, Deshinta Arrova},
   title   = {Enhancing User-Based Collaborative Filtering Through Latent Representation, Prototype-Based Clustering, and Preference-Aware Similarity},
   journal = {Journal of Advances in Information Technology},
   year    = {2026}
