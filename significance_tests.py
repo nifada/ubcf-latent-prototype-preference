@@ -1,5 +1,5 @@
 """
-Paired t-tests with Benjamini-Hochberg adjustment (Tables IV, VI and VII of the paper).
+Paired t-tests with Benjamini-Hochberg adjustment (Tables IV-V, VII and VIII of the paper).
 
 Input : a CSV with the NDCG@1..100 of every method and fold
         (default results/per_fold_ndcg.csv, or the outputs/per_fold_ndcg.csv of run_experiments.py).
@@ -64,7 +64,7 @@ def test_family(ndcg, pairs, cutoffs):
 
 
 def ablation_contrasts():
-    """(group, label, a, b): the contrasts of Tables VII (latent, clustering, similarity)."""
+    """(group, label, a, b): the contrasts of Table VIII (latent, clustering, similarity)."""
     contrasts = []
     for sim in ("ITR", "IPWR"):
         for c, cl in (("S", "SOM"), ("F", "FCM")):
@@ -102,17 +102,17 @@ def main():
         rows.append(row)
     pd.DataFrame(rows).round(4).to_csv(os.path.join(args.out_dir, "ndcg_all_methods.csv"), index=False)
 
-    # Table IV: every proposed method against the six baselines (one family of 288 tests)
+    # Tables IV and V: every proposed method against the six baselines (one family of 288 tests)
     main_family = test_family(ndcg, [(m, b) for m in PROPOSED for b in BASELINES], CUTOFFS)
     main_family.rename(columns={"a": "proposed", "b": "baseline", "cutoff": "cutoff"}).to_csv(
         os.path.join(args.out_dir, "significance_proposed_vs_baselines.csv"), index=False)
 
-    # Table VI: the two best methods against the reference baselines TopPop and SLIM
+    # Table VII: the two best methods against the reference baselines TopPop and SLIM
     if all(m in ndcg for m in ("TopPop", "SLIM")):
         reference = test_family(ndcg, [(m, b) for m in ("PS-IPWR", "PS-ITR") for b in ("TopPop", "SLIM")], CUTOFFS)
         reference.to_csv(os.path.join(args.out_dir, "significance_vs_reference_baselines.csv"), index=False)
 
-    # Table VII: ablation contrasts at N = 10 and 20
+    # Table VIII: ablation contrasts at N = 10 and 20
     contrasts = ablation_contrasts()
     rows = []
     for group, label, a, b in contrasts:
